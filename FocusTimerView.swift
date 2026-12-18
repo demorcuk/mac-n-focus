@@ -15,7 +15,7 @@ struct FocusTimerView: View {
                     .stroke(.quaternary, lineWidth: 10)
                 Circle()
                     .trim(from: 0, to: timer.progress)
-                    .stroke(.accentColor, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                    .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 10, lineCap: .round))
                     .rotationEffect(.degrees(-90))
 
                 Text(timer.formattedRemaining)
@@ -35,17 +35,20 @@ struct FocusTimerView: View {
             }
         }
         .padding(24)
-        .onChange(of: timer.remaining) { _, _ in persist() }
-        .onChange(of: timer.isRunning) { _, _ in persist() }
+        .onChange(of: timer.remaining) { _, _ in persist(reloadWidget: !timer.isRunning) }
+        .onChange(of: timer.isRunning) { _, _ in persist(reloadWidget: true) }
+        .onChange(of: timer.phase) { _, _ in persist(reloadWidget: true) }
     }
 
-    private func persist() {
+    private func persist(reloadWidget: Bool) {
         FocusTimerStore.save(
             phase: timer.phase,
             remaining: timer.remaining,
             endDate: timer.endDate,
             isRunning: timer.isRunning
         )
-        WidgetCenter.shared.reloadAllTimelines()
+        if reloadWidget {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 }

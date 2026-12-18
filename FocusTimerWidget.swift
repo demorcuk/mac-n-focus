@@ -34,20 +34,28 @@ struct FocusTimerWidgetView: View {
                 .font(.headline)
                 .foregroundStyle(.secondary)
 
-            HStack(alignment: .bottom) {
-                Text(entry.value.formattedRemaining)
+            if entry.value.isRunning, let endDate = entry.value.endDate {
+                Text(timerInterval: .now...endDate, countsDown: true)
                     .font(.system(size: 34, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .minimumScaleFactor(0.7)
+                ProgressView(timerInterval: .now...endDate, countsDown: false)
+                    .tint(.accentColor)
+            } else {
+                HStack(alignment: .bottom) {
+                    Text(entry.value.formattedRemaining)
+                        .font(.system(size: 34, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                        .minimumScaleFactor(0.7)
 
-                Spacer()
+                    Spacer()
 
-                Image(systemName: entry.value.isRunning ? "pause.circle.fill" : "play.circle.fill")
-                    .font(.title2)
+                    Image(systemName: "play.circle.fill")
+                        .font(.title2)
+                }
+                ProgressView(value: entry.value.progress)
+                    .tint(.accentColor)
             }
-
-            ProgressView(value: entry.value.progress)
-                .tint(.accentColor)
         }
         .containerBackground(.fill.tertiary, for: .widget)
         .padding()

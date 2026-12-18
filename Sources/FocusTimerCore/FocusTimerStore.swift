@@ -9,24 +9,22 @@ public enum FocusTimerStore {
         endDate: Date?,
         isRunning: Bool
     ) {
+        let defaults = UserDefaults(suiteName: appGroup) ?? .standard
         let entry = FocusTimerEntry(
             phase: phase,
             remaining: remaining,
             endDate: endDate,
             isRunning: isRunning
         )
-        guard
-            let data = try? JSONEncoder().encode(entry),
-            let defaults = UserDefaults(suiteName: appGroup)
-        else {
+        guard let data = try? JSONEncoder().encode(entry) else {
             return
         }
         defaults.set(data, forKey: "focusTimerEntry")
     }
 
     public static func load() -> FocusTimerEntry {
+        let defaults = UserDefaults(suiteName: appGroup) ?? .standard
         guard
-            let defaults = UserDefaults(suiteName: appGroup),
             let data = defaults.data(forKey: "focusTimerEntry"),
             let entry = try? JSONDecoder().decode(FocusTimerEntry.self, from: data)
         else {
