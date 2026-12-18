@@ -25,4 +25,19 @@ final class FocusTimerCoreTests: XCTestCase {
         XCTAssertFalse(timer.isRunning)
         XCTAssertEqual(timer.remaining, 5 * 60)
     }
+
+    func testRestoringExpiredTimerDoesNotRestartSession() {
+        let timer = FocusTimer()
+        let entry = FocusTimerEntry(
+            phase: .focus,
+            remaining: 1,
+            endDate: Date(timeIntervalSinceNow: -1),
+            isRunning: true
+        )
+
+        timer.restore(entry: entry)
+
+        XCTAssertFalse(timer.isRunning)
+        XCTAssertEqual(timer.remaining, 0)
+    }
 }

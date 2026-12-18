@@ -52,6 +52,14 @@ Mac-n-Focus/
 
 This repository currently contains the reusable timer core and native macOS source files. Xcode was not available in the environment used to prepare the initial project.
 
+### Download
+
+The `realese-2` branch includes a universal macOS DMG for the focus-timer companion app:
+
+[Download Mac n' Focus 0.2.0](https://github.com/demorcuk/mac-n-focus/blob/realese-2/dist/Mac-n-Focus-0.2.0-universal.dmg?raw=1)
+
+The app is ad-hoc signed and not notarized, so macOS may require you to approve it under **System Settings → Privacy & Security**. This DMG contains the focus-timer companion app; the WidgetKit source is included separately and requires Xcode plus a configured App Group to build and share timer state.
+
 1. Clone the repository.
 2. Open `Package.swift` in Xcode or run `swift build`.
 3. Create a macOS app project named **Mac n' Focus**.
@@ -66,6 +74,7 @@ This repository currently contains the reusable timer core and native macOS sour
 ```bash
 swift build
 swift test
+Scripts/package-dmg.sh
 ```
 
 ## Roadmap
