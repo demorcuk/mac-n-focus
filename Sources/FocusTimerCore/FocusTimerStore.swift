@@ -1,7 +1,7 @@
 import Foundation
 
 public enum FocusTimerStore {
-    public static let appGroup = "group.com.example.MacNFocus"
+    public static let appGroup = "group.com.demorcuk.MacNFocus"
 
     public static func save(
         phase: FocusTimerPhase,

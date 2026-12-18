@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/MacNFocusLogo.png" alt="Mac n' Focus app icon" width="128">
+
 # Mac n' Focus
 
 **A calm, native macOS focus timer for your desktop and widgets.**
@@ -54,9 +56,9 @@ This repository currently contains the reusable timer core and native macOS sour
 
 ### Download
 
-The `realese-2` branch includes a universal macOS DMG for the focus-timer companion app:
+The `release-3` branch includes a universal macOS DMG for the focus-timer companion app:
 
-[Download Mac n' Focus 0.2.0](https://github.com/demorcuk/mac-n-focus/blob/realese-2/dist/Mac-n-Focus-0.2.0-universal.dmg?raw=1)
+[Download Mac n' Focus 0.3.0](https://github.com/demorcuk/mac-n-focus/blob/release-3/dist/Mac-n-Focus-0.3.0-universal.dmg?raw=1)
 
 The app is ad-hoc signed and not notarized, so macOS may require you to approve it under **System Settings → Privacy & Security**. This DMG contains the focus-timer companion app; the WidgetKit source is included separately and requires Xcode plus a configured App Group to build and share timer state.
 
@@ -67,7 +69,7 @@ The app is ad-hoc signed and not notarized, so macOS may require you to approve 
 5. Add `FocusTimerApp.swift` and `FocusTimerView.swift` to the app target.
 6. Add `FocusTimerWidget.swift` to a new Widget Extension target.
 7. Enable App Groups for both targets.
-8. Set the App Group to `group.com.example.MacNFocus`.
+8. Register `group.com.demorcuk.MacNFocus` with your Apple Developer team and enable it for both targets.
 
 ## Development
 
