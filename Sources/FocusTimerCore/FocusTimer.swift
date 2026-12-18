@@ -34,7 +34,7 @@ public final class FocusTimer: ObservableObject {
     }
 
     public var progress: Double {
-        1 - remaining / phase.duration
+        min(1, max(0, 1 - remaining / phase.duration))
     }
 
     public var formattedRemaining: String {
@@ -49,7 +49,7 @@ public final class FocusTimer: ObservableObject {
         }
         endDate = Date().addingTimeInterval(remaining)
         isRunning = true
-        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 self?.update()
             }
@@ -88,6 +88,10 @@ public final class FocusTimer: ObservableObject {
         isRunning = entry.isRunning
         if isRunning, let endDate {
             remaining = max(0, endDate.timeIntervalSinceNow)
+            if remaining == 0 {
+                isRunning = false
+                self.endDate = nil
+            }
         } else {
             remaining = entry.remaining
         }

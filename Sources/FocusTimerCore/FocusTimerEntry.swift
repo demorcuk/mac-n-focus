@@ -19,7 +19,7 @@ public struct FocusTimerEntry: Codable, Sendable, Equatable {
     }
 
     public var progress: Double {
-        1 - remaining / phase.duration
+        min(1, max(0, 1 - remaining / phase.duration))
     }
 
     public var formattedRemaining: String {
